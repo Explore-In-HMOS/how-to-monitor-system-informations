@@ -1,14 +1,19 @@
 import deviceInfo from '@ohos.deviceInfo';
 
-@Entry
+@Builder
+export function DevicePageBuilder() {
+  DevicePage()
+}
+
 @Component
-struct DevicePage {
+export struct DevicePage {
   @State brand : string = '';
   @State model : string = '';
   @State product : string = '';
   @State apiVers : number = 0;
   @State hardware : string = '';
   @State osName : string = '';
+  pathStack: NavPathStack = new NavPathStack()
 
   updateDeviceInfo(){
 this.brand = deviceInfo.brand;
@@ -19,6 +24,7 @@ this.hardware = deviceInfo.hardwareModel;
 this.osName = deviceInfo.osFullName;
   }
   build() {
+    NavDestination() {
     Column(){
       Text('Device Information')
         .fontSize(18)
@@ -45,5 +51,10 @@ this.osName = deviceInfo.osFullName;
     .justifyContent(FlexAlign.Center)
     .width('100%')
     .height('100%')
+  }
+    .hideBackButton(true)
+    .onReady((context: NavDestinationContext) => {
+      this.pathStack = context.pathStack
+    })
   }
 }

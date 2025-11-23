@@ -1,13 +1,17 @@
 import batteryInfo from '@ohos.batteryInfo';
 
-@Entry
+@Builder
+export function BatteryPageBuilder() {
+  BatteryPage()
+}
 @Component
-struct BatteryPage {
+export struct BatteryPage {
   @State soc: string = '';
   @State charging: string = '';
   @State health: string = '';
   @State pluggedType: string = '';
   @State capacityLevel: string = '';
+  pathStack: NavPathStack = new NavPathStack()
 
   updateBatteryInfo() {
     this.soc = batteryInfo.batterySOC + '%'
@@ -96,29 +100,35 @@ struct BatteryPage {
     }
   }
   build() {
-    Column({space : 6}){
-      Text('Battery Information')
-        .fontSize(18)
-        .fontWeight(FontWeight.Bold)
-      Button('Check Battery Info')
-        .fontSize(12)
-        .onClick(() =>{
-          this.updateBatteryInfo()
-        })
-      Text(`Level: ${this.soc}`)
-        .fontSize(12)
-      Text(`Charging: ${this.charging}`)
-        .fontSize(12)
-      Text(`Health: ${this.health}`)
-        .fontSize(12)
-      Text(`Plugged Type: ${this.pluggedType}`)
-        .fontSize(12)
-      Text(`Capacity Level: ${this.capacityLevel}`)
-        .fontSize(12)
+    NavDestination() {
+      Column({ space: 6 }) {
+        Text('Battery Information')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+        Button('Check Battery Info')
+          .fontSize(12)
+          .onClick(() => {
+            this.updateBatteryInfo()
+          })
+        Text(`Level: ${this.soc}`)
+          .fontSize(12)
+        Text(`Charging: ${this.charging}`)
+          .fontSize(12)
+        Text(`Health: ${this.health}`)
+          .fontSize(12)
+        Text(`Plugged Type: ${this.pluggedType}`)
+          .fontSize(12)
+        Text(`Capacity Level: ${this.capacityLevel}`)
+          .fontSize(12)
+      }
+      .padding(16)
+      .justifyContent(FlexAlign.Center)
+      .width('100%')
+      .height('100%')
     }
-    .padding(16)
-    .justifyContent(FlexAlign.Center)
-    .width('100%')
-    .height('100%')
+    .hideBackButton(true)
+    .onReady((context: NavDestinationContext) => {
+      this.pathStack = context.pathStack
+    })
   }
 }

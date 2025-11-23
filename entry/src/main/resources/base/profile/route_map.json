@@ -1,0 +1,44 @@
+{
+  "routerMap": [
+    {
+      "name": "batteryPage",
+      "pageSourceFile": "src/main/ets/pages/BatteryPage.ets",
+      "buildFunction": "BatteryPageBuilder",
+      "data": {
+        "description" : "this is BatteryPage"
+      }
+    },
+    {
+      "name": "devicePage",
+      "pageSourceFile": "src/main/ets/pages/DevicePage.ets",
+      "buildFunction": "DevicePageBuilder",
+      "data": {
+        "description" : "this is devicePage"
+      }
+    },
+    {
+      "name": "powerPage",
+      "pageSourceFile": "src/main/ets/pages/PowerPage.ets",
+      "buildFunction": "PowerPageBuilder",
+      "data": {
+        "description" : "this is powerPage"
+      }
+    },
+    {
+      "name": "thermalPage",
+      "pageSourceFile": "src/main/ets/pages/ThermalPage.ets",
+      "buildFunction": "ThermalPageBuilder",
+      "data": {
+        "description" : "this is ThermalPage"
+      }
+    },
+    {
+      "name": "runningLockPage",
+      "pageSourceFile": "src/main/ets/pages/RunningLockPage.ets",
+      "buildFunction": "RunningLockPageBuilder",
+      "data": {
+        "description" : "this is RunningLockPage"
+      }
+    }
+  ]
+}

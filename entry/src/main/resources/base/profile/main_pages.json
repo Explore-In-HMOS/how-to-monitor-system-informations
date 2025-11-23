@@ -1,10 +1,5 @@
 {
   "src": [
-    "pages/Index",
-    "pages/BatteryPage",
-    "pages/DevicePage",
-    "pages/PowerPage",
-    "pages/RunningLockPage",
-    "pages/ThermalPage"
+    "pages/Index"
   ]
 }

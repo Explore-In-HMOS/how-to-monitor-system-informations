@@ -1,9 +1,13 @@
 import { thermal } from '@kit.BasicServicesKit';
-
-@Entry
+@Builder
+export function ThermalPageBuilder() {
+  ThermalPage()
+}
 @Component
-struct ThermalPage {
+export struct ThermalPage {
   @State level: string = '';
+  pathStack: NavPathStack = new NavPathStack()
+
   updateThermalInfo(){
    switch (thermal.getLevel()){
      case 0:
@@ -36,6 +40,7 @@ struct ThermalPage {
    }
   }
   build() {
+   NavDestination(){
     Column({space: 16}){
       Text('Thermal Management')
         .fontSize(18)
@@ -53,4 +58,8 @@ struct ThermalPage {
     .width('100%')
     .height('100%')
   }
+  .hideBackButton(true)
+  .onReady((context: NavDestinationContext) => {
+  this.pathStack = context.pathStack
+})}
 }

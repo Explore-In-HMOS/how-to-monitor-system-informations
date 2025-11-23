@@ -1,11 +1,16 @@
 import power from '@ohos.power';
 
-@Entry
+@Builder
+export function PowerPageBuilder() {
+  PowerPage()
+}
+
 @Component
-struct PowerPage {
+export struct PowerPage {
   @State isActive: boolean = false
   @State isStandby: boolean = false
   @State currentMode : string = ''
+  pathStack: NavPathStack = new NavPathStack()
 
   updatePowerInfo(){
     this.isActive = power.isActive();
@@ -30,6 +35,7 @@ struct PowerPage {
     }
   }
   build() {
+    NavDestination(){
     Column(){
       Text('Power Management')
         .fontSize(18)
@@ -51,4 +57,9 @@ struct PowerPage {
     .width('100%')
     .height('100%')
   }
+  .hideBackButton(true)
+  .onReady((context: NavDestinationContext) => {
+  this.pathStack = context.pathStack
+})
+}
 }
