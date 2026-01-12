@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.hmosdemos.devicedashboardcodelab",
+    "bundleName": "com.hmosdemos.wearable.how_to_monitor_system_informations",
     "vendor": "hmosdemos",
     "versionCode": 1000000,
     "versionName": "1.0.0",

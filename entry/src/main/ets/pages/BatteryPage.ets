@@ -14,7 +14,7 @@ export struct BatteryPage {
   pathStack: NavPathStack = new NavPathStack()
 
   updateBatteryInfo() {
-    this.soc = batteryInfo.batterySOC + '%'
+    this.soc = `${batteryInfo.batterySOC}%`
     switch (batteryInfo.batteryCapacityLevel){
       case 1:
         this.capacityLevel = 'Full';
@@ -94,7 +94,7 @@ export struct BatteryPage {
       case 5:
         this.health = 'DEAD';
         break;
-       default:
+      default:
           this.health = 'UNKNOWN';
           break
     }

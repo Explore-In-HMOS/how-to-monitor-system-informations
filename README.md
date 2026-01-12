@@ -21,8 +21,7 @@ Device dasboard is a codelab project that demonstrating key device management AP
 - Acquire & release running locks.
 - Monitor thermal info.
 
-# Technology
-## Stack
+# Tech Stack
 - **Languages**: ArkTS, ArkUI
 - **Frameworks**: HarmonyOS 6.0.0 Beta3
 - **Tools**: DevEco Studio 6.0.0.828

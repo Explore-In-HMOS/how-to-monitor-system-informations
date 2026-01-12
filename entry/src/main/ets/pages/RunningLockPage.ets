@@ -44,11 +44,9 @@ class RunningLockTest {
         if (typeof err === 'undefined') {
           RunningLockTest.recordLock = lock;
           try {
-            let isHolding = lock.isHolding();
-            return isHolding;
+            lock.isHolding();
           } catch(err) {
             console.error(err);
-            return err;
           }
         }
       });
